@@ -1,1 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Form4 Chemistry Study Hub</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-blue-700 text-white shadow-md">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<h1 class="text-xl md:text-2xl font-bold">
+Form4 Chemistry Study Hub
+</h1>
+
+<nav class="hidden md:flex space-x-6 text-sm">
+<a href="#home" class="hover:text-blue-200">Home</a>
+<a href="#resources" class="hover:text-blue-200">Resources</a>
+<a href="#about" class="hover:text-blue-200">About</a>
+</nav>
+
+<button id="menuBtn" class="md:hidden text-white text-2xl">
+☰
+</button>
+
+</div>
+
+<div id="mobileMenu" class="hidden md:hidden px-6 pb-4 space-y-2">
+<a href="#home" class="block">Home</a>
+<a href="#resources" class="block">Resources</a>
+<a href="#about" class="block">About</a>
+</div>
+
+</header>
+
+
+<!-- HERO -->
+<section id="home" class="bg-white py-16">
+<div class="max-w-4xl mx-auto text-center px-6">
+
+<h2 class="text-3xl md:text-4xl font-bold mb-4">
+Chemistry Learning Resources for Form Four
+</h2>
+
+<p class="text-gray-600 text-lg">
+A centralized digital repository providing Chemistry notes, revision questions,
+practical experiments, diagrams, video materials, and past examination papers
+to support Form Four students in mastering Chemistry concepts.
+</p>
+
+</div>
+</section>
+
+
+
+<!-- SEARCH -->
+<section class="py-8 bg-gray-100">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<div class="grid md:grid-cols-2 gap-4">
+
+<input
+id="searchInput"
+type="text"
+placeholder="Search resources..."
+class="w-full p-3 rounded border"
+/>
+
+<select
+id="categoryFilter"
+class="w-full p-3 rounded border"
+>
+
+<option value="all">All Categories</option>
+<option value="notes">Topic Notes</option>
+<option value="revision">Revision Questions</option>
+<option value="practical">Practical Experiments</option>
+<option value="pastpapers">Past Examination Papers</option>
+<option value="diagrams">Diagrams and Charts</option>
+<option value="video">Video Resources</option>
+<option value="teacher">Teacher Resources</option>
+
+</select>
+
+</div>
+
+</div>
+</section>
+
+
+
+<!-- RESOURCE SECTION -->
+<section id="resources" class="py-12">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<h3 class="text-2xl font-bold mb-8 text-center">
+Chemistry Learning Materials
+</h3>
+
+<div
+id="resourceContainer"
+class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+>
+
+</div>
+
+</div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer id="about" class="bg-gray-800 text-gray-300 py-8">
+
+<div class="max-w-6xl mx-auto px-6 text-center">
+
+<h4 class="text-lg font-semibold text-white">
+Form4 Chemistry Study Hub
+</h4>
+
+<p class="text-sm mt-2">
+Digital repository for Form Four Chemistry learning materials including
+notes, revision resources, experiments and examination preparation tools.
+</p>
+
+<p class="text-xs mt-4">
+© 2026 Form4 Chemistry Study Hub
+</p>
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+const resources = [
+
+{
+title:"Atomic Structure Notes",
+category:"notes",
+type:"PDF",
+size:"2.1 MB",
+description:"Comprehensive notes covering atomic structure concepts.",
+downloads:0
+},
+
+{
+title:"Chemical Bonding Revision Questions",
+category:"revision",
+type:"PDF",
+size:"1.4 MB",
+description:"Practice questions for mastering chemical bonding.",
+downloads:0
+},
+
+{
+title:"Acid Base Titration Experiment",
+category:"practical",
+type:"PDF",
+size:"800 KB",
+description:"Step-by-step practical experiment guide.",
+downloads:0
+},
+
+{
+title:"Form Four Chemistry Past Paper 2023",
+category:"pastpapers",
+type:"PDF",
+size:"1.2 MB",
+description:"National examination paper for revision.",
+downloads:0
+},
+
+{
+title:"Periodic Table Chart",
+category:"diagrams",
+type:"PDF",
+size:"600 KB",
+description:"Clear printable periodic table diagram.",
+downloads:0
+},
+
+{
+title:"Organic Chemistry Video Lesson",
+category:"video",
+type:"MP4",
+size:"45 MB",
+description:"Video explanation of organic reactions.",
+downloads:0
+},
+
+{
+title:"Teacher Lesson Plan Template",
+category:"teacher",
+type:"DOCX",
+size:"500 KB",
+description:"Lesson planning resource for chemistry teachers.",
+downloads:0
+}
+
+];
+
+
+
+const container = document.getElementById("resourceContainer");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+
+
+
+function renderResources(list){
+
+container.innerHTML="";
+
+list.forEach((item,index)=>{
+
+const card = document.createElement("div");
+
+card.className =
+"bg-white p-6 rounded-lg shadow hover:shadow-lg transition";
+
+card.innerHTML = `
+
+<h4 class="text-lg font-semibold mb-2">
+${item.title}
+</h4>
+
+<p class="text-sm text-gray-600 mb-3">
+${item.description}
+</p>
+
+<div class="text-xs text-gray-500 mb-3">
+Type: ${item.type} | Size: ${item.size}
+</div>
+
+<button
+onclick="downloadResource(${index})"
+class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm"
+>
+
+Download
+
+</button>
+
+<p class="text-xs text-gray-400 mt-2">
+Downloads: ${item.downloads}
+</p>
+
+`;
+
+container.appendChild(card);
+
+});
+
+}
+
+
+
+function downloadResource(index){
+
+resources[index].downloads++;
+
+alert("Download started: " + resources[index].title);
+
+filterResources();
+
+}
+
+
+
+function filterResources(){
+
+const keyword = searchInput.value.toLowerCase();
+const category = categoryFilter.value;
+
+let filtered = resources.filter(r=>{
+
+let matchesKeyword =
+r.title.toLowerCase().includes(keyword) ||
+r.description.toLowerCase().includes(keyword);
+
+let matchesCategory =
+category==="all" || r.category===category;
+
+return matchesKeyword && matchesCategory;
+
+});
+
+renderResources(filtered);
+
+}
+
+
+
+searchInput.addEventListener("input",filterResources);
+categoryFilter.addEventListener("change",filterResources);
+
+
+
+renderResources(resources);
+
+
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.onclick = ()=>{
+mobileMenu.classList.toggle("hidden");
+};
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
 
